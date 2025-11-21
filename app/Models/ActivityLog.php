@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class ActivityLog extends Model
+{
+    protected $guarded = ['id'];
+    protected $table = 'activity_logs';
+    protected $primaryKey = 'id';
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+
+    public function loggable()
+    {
+        return $this->morphTo();
+    }
+}

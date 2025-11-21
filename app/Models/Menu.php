@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Menu extends Model
+{
+    protected $guarded = ['id'];
+    protected $table = 'menus';
+    protected $primaryKey = 'id';
+
+    public function orderItems()
+    {
+        return $this->hasMany(OrderItem::class, 'menu_id', 'id');
+    }
+}
